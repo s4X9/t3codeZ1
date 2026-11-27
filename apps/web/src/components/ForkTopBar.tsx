@@ -1,0 +1,48 @@
+import { ChevronRightIcon, CommandIcon, PanelTopIcon } from "lucide-react";
+
+import { cn } from "../lib/utils";
+
+/**
+ * Visual-only chrome for the forked workspace shell. It deliberately owns no
+ * session, provider, or connection state while the new layout is reviewed.
+ */
+export function ForkTopBar() {
+  return (
+    <div
+      className="pointer-events-none fixed inset-x-0 top-0 z-40 flex h-(--fork-topbar-height) items-center border-b border-border/65 bg-background/95 px-3 font-mono text-2xs text-muted-foreground backdrop-blur"
+      data-fork-topbar
+    >
+      <div className="flex min-w-0 items-center gap-2 pl-8 sm:pl-10">
+        <PanelTopIcon className="size-3.5 shrink-0 text-foreground" aria-hidden />
+        <span className="truncate text-foreground">s4X9</span>
+        <ChevronRightIcon className="size-3 shrink-0 opacity-50" aria-hidden />
+        <span className="truncate">t3codeZ1</span>
+        <ChevronRightIcon className="size-3 shrink-0 opacity-50" aria-hidden />
+        <span className="truncate text-foreground">session</span>
+      </div>
+
+      <div className="mx-auto hidden items-center gap-2 rounded-sm border border-border/70 bg-muted/35 px-2 py-1 text-2xs text-muted-foreground sm:flex">
+        <CommandIcon className="size-3" aria-hidden />
+        <span>commands</span>
+        <kbd className="rounded border border-border bg-background px-1 py-px text-3xs text-foreground">
+          Ctrl K
+        </kbd>
+      </div>
+
+      <div className="ml-auto flex items-center gap-2">
+        <span className="flex items-center gap-1.5">
+          <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden />
+          <span className="hidden sm:inline">connected</span>
+        </span>
+        <span
+          className={cn(
+            "rounded-sm border border-border/70 bg-muted/45 px-1.5 py-0.5 text-3xs font-semibold text-foreground",
+            "sm:px-2 sm:text-2xs",
+          )}
+        >
+          s4X9
+        </span>
+      </div>
+    </div>
+  );
+}
