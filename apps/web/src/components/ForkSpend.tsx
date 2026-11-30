@@ -42,7 +42,7 @@ export function ForkSpend() {
           {days.map((day) => (
             <div
               key={day.day}
-              className="min-h-px flex-1 rounded-t-xs bg-primary/70"
+              className="min-h-px flex-1 rounded-t-xs bg-fork-accent/70"
               style={{ height: `${Math.max(2, (day.costUsd / peak) * 100)}%` }}
             />
           ))}

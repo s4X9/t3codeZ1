@@ -33,7 +33,7 @@ export function ForkProjectRow({
       className="mt-(--fork-topbar-height) flex h-(--fork-projectrow-height) shrink-0 items-center gap-2 border-b border-foreground/15 bg-background px-3 font-mono text-2xs text-muted-foreground"
       data-fork-project-row
     >
-      <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+      <span className="size-1.5 shrink-0 rounded-full bg-fork-accent" aria-hidden />
       <span className="truncate font-semibold text-foreground">{name}</span>
       <span className="truncate opacity-60">{path}</span>
       {branch ? (

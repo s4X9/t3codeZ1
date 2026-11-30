@@ -13,6 +13,10 @@ export function ForkTopBar() {
       className="pointer-events-none fixed inset-x-0 top-0 z-40 flex h-(--fork-topbar-height) items-center border-b border-foreground/15 bg-card px-3 font-mono text-2xs text-muted-foreground backdrop-blur"
       data-fork-topbar
     >
+      <span
+        className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-fork-accent/70 to-transparent"
+        aria-hidden
+      />
       <div className="flex min-w-0 items-center gap-2 pl-8 sm:pl-10">
         <img
           src={wolfLogo}

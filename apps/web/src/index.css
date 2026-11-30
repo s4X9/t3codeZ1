@@ -124,6 +124,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --fork-topbar-height: 38px;
   --fork-projectrow-height: 30px;
   --fork-sidebar-width: 340px;
+  --fork-accent: oklch(0.78 0.12 190);
   --fork-chat-header-height: 32px;
   --workspace-controls-top: 0px;
   --workspace-controls-left: calc(env(safe-area-inset-left) + 0.75rem);
@@ -242,6 +243,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --animate-check-draw: check-draw 200ms ease-out;
   --color-warning-foreground: var(--warning-foreground);
   --color-warning: var(--warning);
+  --color-fork-accent: var(--fork-accent);
   --color-warning-surface: var(--warning-surface);
   --color-error-foreground: var(--error-foreground);
   --color-tool-error-icon: var(--tool-error-icon);
@@ -2872,4 +2874,9 @@ code {
 [data-sidebar="sidebar"] {
   --font-sans: var(--font-mono);
   font-family: var(--font-mono);
+}
+
+/* Fork accent: the composer prompt. */
+[data-chat-composer-body]::before {
+  color: var(--fork-accent);
 }

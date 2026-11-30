@@ -13,7 +13,7 @@ import { providerClients } from "./settings/providerDriverMeta";
 function barTone(usedPercent: number) {
   if (usedPercent >= 90) return "bg-destructive";
   if (usedPercent >= 70) return "bg-warning";
-  return "bg-primary";
+  return "bg-fork-accent";
 }
 
 /** Flat one-line-per-window view of the live plan limits the /usage page shows. */

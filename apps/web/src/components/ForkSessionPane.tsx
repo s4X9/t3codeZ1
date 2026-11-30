@@ -20,7 +20,7 @@ const PLACEHOLDER_CONTROLS = [
  */
 const STATUS = {
   idle: { label: "idle", dot: "bg-success" },
-  working: { label: "working", dot: "bg-primary" },
+  working: { label: "working", dot: "bg-fork-accent" },
   starting: { label: "starting", dot: "bg-warning" },
   error: { label: "error", dot: "bg-destructive" },
   offline: { label: "offline", dot: "bg-muted-foreground" },
