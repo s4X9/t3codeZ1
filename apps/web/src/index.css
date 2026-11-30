@@ -2880,3 +2880,17 @@ code {
 [data-chat-composer-body]::before {
   color: var(--fork-accent);
 }
+
+/* Composer banners (usage limit, notices): square, flat strips instead of rounded cards. */
+[data-slot="composer-banner"],
+[data-slot="composer-banner-attachment"] {
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --composer-banner-corner-top: 0;
+}
+
+[data-composer-banner-surface] {
+  border-radius: 0;
+  box-shadow: none;
+}
