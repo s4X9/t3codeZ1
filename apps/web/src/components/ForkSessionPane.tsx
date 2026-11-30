@@ -51,7 +51,7 @@ export function ForkSessionPane(props: {
         {PLACEHOLDER_CONTROLS.map((control) => (
           <span key={control.key} className="flex items-center gap-1.5">
             <span className="opacity-60">{control.label}</span>
-            <span className="flex items-center gap-0.5 text-fork-accent">
+            <span className="flex items-center gap-0.5 text-fork-accent-2">
               {control.value}
               <ChevronDownIcon className="size-3 opacity-60" aria-hidden />
             </span>
