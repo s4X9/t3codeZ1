@@ -1,9 +1,13 @@
 import { connectionStatusText } from "@t3tools/client-runtime/connection";
+import { scopeProjectRef } from "@t3tools/client-runtime/environment";
+import { useRouterState } from "@tanstack/react-router";
 import { useMessages } from "gt-react";
 import { ChevronRightIcon, CommandIcon } from "lucide-react";
 
 import { cn } from "../lib/utils";
 import { useEnvironments, usePrimaryEnvironmentId } from "../state/environments";
+import { useProject, useThreadShell } from "../state/entities";
+import { resolveThreadRouteRef } from "../threadRoutes";
 import { connectionDot } from "./ForkProjectRow";
 import wolfLogo from "./logos/wolf-logo.png";
 
@@ -11,7 +15,14 @@ import wolfLogo from "./logos/wolf-logo.png";
  * Visual-only chrome for the forked workspace shell. It deliberately owns no
  * session, provider, or connection state while the new layout is reviewed.
  */
+const BREADCRUMB_FALLBACK = { project: "t3codeZ1", thread: "session" };
+
 export function ForkTopBar() {
+  const routeParams = useRouterState({ select: (state) => state.matches.at(-1)?.params });
+  const threadShell = useThreadShell(resolveThreadRouteRef(routeParams ?? {}));
+  const project = useProject(
+    threadShell ? scopeProjectRef(threadShell.environmentId, threadShell.projectId) : null,
+  );
   const m = useMessages();
   const { environments } = useEnvironments();
   const primaryEnvironmentId = usePrimaryEnvironmentId();
@@ -36,9 +47,11 @@ export function ForkTopBar() {
         />
         <span className="truncate text-foreground">s4X9</span>
         <ChevronRightIcon className="size-3 shrink-0 opacity-50" aria-hidden />
-        <span className="truncate">t3codeZ1</span>
+        <span className="truncate">{project?.title ?? BREADCRUMB_FALLBACK.project}</span>
         <ChevronRightIcon className="size-3 shrink-0 opacity-50" aria-hidden />
-        <span className="truncate text-foreground">session</span>
+        <span className="truncate text-foreground">
+          {threadShell?.title ?? BREADCRUMB_FALLBACK.thread}
+        </span>
       </div>
 
       <div className="ml-6 hidden items-center gap-2 rounded-sm border border-border/70 bg-muted/35 px-2 py-1 text-2xs text-muted-foreground sm:flex">
