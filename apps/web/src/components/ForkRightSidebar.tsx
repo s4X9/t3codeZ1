@@ -84,7 +84,7 @@ export function ForkRightSidebar(props: { gitContent?: ReactNode }) {
             type="button"
             className={cn(
               "border-b border-transparent py-1 hover:text-foreground",
-              id === tab && "border-fork-accent text-foreground",
+              id === tab && "border-fork-accent text-fork-accent",
             )}
             onClick={() => setTab(id)}
           >
@@ -105,7 +105,7 @@ export function ForkRightSidebar(props: { gitContent?: ReactNode }) {
       ) : null}
       {(tab === "git" && props.gitContent ? [] : PLACEHOLDER_SECTIONS[tab]).map((section) => (
         <section key={section.title} className="border-b border-foreground/10 px-3 py-2">
-          <h3 className="mb-1.5 flex items-center gap-1.5 font-semibold tracking-wider text-foreground/70">
+          <h3 className="mb-1.5 flex items-center gap-1.5 font-semibold tracking-wider text-fork-accent">
             <span className="h-3 w-0.5 bg-fork-accent" aria-hidden />
             {section.title}
           </h3>

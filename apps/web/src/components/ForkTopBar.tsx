@@ -14,7 +14,7 @@ export function ForkTopBar() {
       data-fork-topbar
     >
       <span
-        className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-fork-accent/70 to-transparent"
+        className="absolute inset-x-0 bottom-0 h-0.5 bg-linear-to-r from-fork-accent via-fork-accent/40 to-transparent"
         aria-hidden
       />
       <div className="flex min-w-0 items-center gap-2 pl-8 sm:pl-10">
@@ -28,7 +28,7 @@ export function ForkTopBar() {
         <ChevronRightIcon className="size-3 shrink-0 opacity-50" aria-hidden />
         <span className="truncate">t3codeZ1</span>
         <ChevronRightIcon className="size-3 shrink-0 opacity-50" aria-hidden />
-        <span className="truncate text-foreground">session</span>
+        <span className="truncate text-fork-accent">session</span>
       </div>
 
       <div className="ml-6 hidden items-center gap-2 rounded-sm border border-border/70 bg-muted/35 px-2 py-1 text-2xs text-muted-foreground sm:flex">

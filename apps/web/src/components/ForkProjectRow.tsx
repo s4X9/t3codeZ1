@@ -39,7 +39,7 @@ export function ForkProjectRow({
       {branch ? (
         <span className="flex shrink-0 items-center gap-1">
           <GitBranchIcon className="size-3" aria-hidden />
-          <span className="text-foreground">{branch}</span>
+          <span className="text-fork-accent">{branch}</span>
         </span>
       ) : null}
 

@@ -124,7 +124,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --fork-topbar-height: 38px;
   --fork-projectrow-height: 30px;
   --fork-sidebar-width: 340px;
-  --fork-accent: oklch(0.78 0.12 190);
+  --fork-accent: oklch(0.82 0.15 190);
   --fork-chat-header-height: 32px;
   --workspace-controls-top: 0px;
   --workspace-controls-left: calc(env(safe-area-inset-left) + 0.75rem);
@@ -2764,7 +2764,7 @@ code {
 }
 
 [data-chat-composer-stack="true"] {
-  border-top: 1px solid color-mix(in srgb, var(--foreground) 15%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--fork-accent) 55%, transparent);
   background: var(--background);
 }
 
