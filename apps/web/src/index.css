@@ -2820,3 +2820,26 @@ code {
   inset-inline-start: 0.75rem;
   top: 0.875rem;
 }
+
+/* Terminal composer: one-line minimum instead of two, tighter top padding. */
+.composer-tiptap {
+  min-height: calc(1lh + 0.5rem);
+}
+
+[data-chat-composer-body] {
+  padding-top: 0.625rem;
+}
+
+[data-chat-composer-body]::before {
+  top: 0.625rem;
+}
+
+/* New-thread headline hidden in the fork shell. */
+[data-chat-composer-stack="true"] > .absolute.bottom-full {
+  display: none;
+}
+
+/* Thread details popup scaled down to match the dense shell. */
+[data-thread-details-panel="popover"] {
+  zoom: 0.85;
+}
