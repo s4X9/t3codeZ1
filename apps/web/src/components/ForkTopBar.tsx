@@ -15,6 +15,8 @@ import wolfLogo from "./logos/wolf-logo.png";
  * Visual-only chrome for the forked workspace shell. It deliberately owns no
  * session, provider, or connection state while the new layout is reviewed.
  */
+const WORDMARK = ["S", "4", "X"] as const;
+
 const BREADCRUMB_FALLBACK = { project: "t3codeZ1", thread: "session" };
 
 export function ForkTopBar() {
@@ -45,7 +47,14 @@ export function ForkTopBar() {
           aria-hidden
           className="h-6 w-auto shrink-0 brightness-125 [image-rendering:pixelated]"
         />
-        <span className="truncate text-foreground">s4X9</span>
+        <span
+          className="flex shrink-0 -skew-x-12 items-baseline text-xs font-black tracking-widest text-foreground"
+          aria-hidden
+        >
+          {WORDMARK[0]}
+          <span className="text-fork-accent">{WORDMARK[1]}</span>
+          {WORDMARK[2]}
+        </span>
         <ChevronRightIcon className="size-3 shrink-0 opacity-50" aria-hidden />
         <span className="truncate">{project?.title ?? BREADCRUMB_FALLBACK.project}</span>
         <ChevronRightIcon className="size-3 shrink-0 opacity-50" aria-hidden />
