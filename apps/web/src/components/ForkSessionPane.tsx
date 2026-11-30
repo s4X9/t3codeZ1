@@ -16,12 +16,14 @@ const PLACEHOLDER_CONTROLS = [
  * Visual-only session header and control strip. Values are placeholders until
  * the dropdowns are wired to the composer's real model, effort and mode state.
  */
-export function ForkSessionPane() {
+export function ForkSessionPane(props: { title?: string | undefined }) {
   return (
     <div className="shrink-0 border-b border-border/65 bg-background font-mono text-2xs text-muted-foreground">
       <div className="flex h-7 items-center gap-2 px-3" data-fork-session-header>
         <span className="size-1.5 shrink-0 rounded-full bg-success" aria-hidden />
-        <span className="truncate font-semibold text-foreground">{PLACEHOLDER_SESSION.name}</span>
+        <span className="truncate font-semibold text-foreground">
+          {props.title ?? PLACEHOLDER_SESSION.name}
+        </span>
         <span className="rounded-sm border border-border/70 bg-muted/45 px-1.5 py-px">
           {PLACEHOLDER_SESSION.account}
         </span>

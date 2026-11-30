@@ -3583,7 +3583,7 @@ export default function ChatView(props: ChatViewProps) {
         {embedded ? null : (
           <ForkProjectRow name={activeProject?.title} path={gitCwd} branch={activeThreadBranch} />
         )}
-        {embedded ? null : <ForkSessionPane />}
+        {embedded ? null : <ForkSessionPane title={activeThread?.title} />}
         {embedded ? null : (
           <header
             ref={threadPanelPopoverAnchorRef}
