@@ -1,4 +1,4 @@
-import { formatUsd, makeWindow } from "@t3tools/shared/usageFormat";
+import { enumerateDays, formatUsd, makeWindow } from "@t3tools/shared/usageFormat";
 import { useGT } from "gt-react";
 import { useState } from "react";
 
@@ -31,19 +31,23 @@ export function ForkSpend() {
   const anyEstimated = [month, today].some(
     ({ merged }) => merged.costQuality.modelPricedShare + merged.costQuality.unpricedShare > 0.001,
   );
-  const days = month.merged.daily;
-  const peak = days.reduce((max, day) => Math.max(max, day.costUsd), 0);
+  const costByDay = new Map(month.merged.daily.map((day) => [day.day, day.costUsd]));
+  const slots = enumerateDays(windows.month.sinceDay, windows.month.untilDay).map((day) => ({
+    day,
+    costUsd: costByDay.get(day) ?? 0,
+  }));
+  const peak = slots.reduce((max, slot) => Math.max(max, slot.costUsd), 0);
   return (
     <div className="flex flex-col gap-1.5">
       <SpendRow label={gt("Last 30 days")} usage={month} />
       <SpendRow label={gt("Today")} usage={today} />
       {peak > 0 ? (
         <div className="flex h-10 items-end gap-px pt-1" aria-hidden>
-          {days.map((day) => (
+          {slots.map((slot) => (
             <div
-              key={day.day}
+              key={slot.day}
               className="min-h-px flex-1 rounded-t-xs bg-fork-accent"
-              style={{ height: `${Math.max(2, (day.costUsd / peak) * 100)}%` }}
+              style={{ height: `${Math.max(2, (slot.costUsd / peak) * 100)}%` }}
             />
           ))}
         </div>
