@@ -2,13 +2,9 @@ import { PanelRightCloseIcon, PanelRightOpenIcon } from "lucide-react";
 import * as Schema from "effect/Schema";
 import { useState, type ReactNode } from "react";
 
-import type { UsageProviderKind } from "@t3tools/contracts";
-
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import { cn } from "../lib/utils";
-import { UsageLimitsSection } from "./usage/UsageLimits";
-
-const NO_HIDDEN_PROVIDERS: ReadonlySet<UsageProviderKind> = new Set();
+import { ForkPlanLimits } from "./ForkPlanLimits";
 
 const TABS = ["info", "git", "github", "ports", "usage"] as const;
 type ForkSidebarTab = (typeof TABS)[number];
@@ -112,13 +108,7 @@ export function ForkRightSidebar(props: { gitContent?: ReactNode }) {
           <h3 className="mb-1.5 font-semibold tracking-wider text-foreground/70">
             {section.title}
           </h3>
-          {section.livePlans ? (
-            <UsageLimitsSection
-              selectedEnvironmentIds={null}
-              hiddenProviders={NO_HIDDEN_PROVIDERS}
-              now={limitsNow}
-            />
-          ) : null}
+          {section.livePlans ? <ForkPlanLimits now={limitsNow} /> : null}
           <div className="flex flex-col gap-1.5">
             {(section.livePlans ? [] : section.rows).map((row) => (
               <div key={row.label}>
