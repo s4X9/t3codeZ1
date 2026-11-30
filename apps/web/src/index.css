@@ -2839,7 +2839,21 @@ code {
   display: none;
 }
 
-/* Thread details popup scaled down to match the dense shell. */
-[data-thread-details-panel="popover"] {
-  zoom: 0.85;
+/* Thread details popup scaled down to match the dense shell, anchored top right. */
+[role="dialog"][data-workspace-focus-key^="details:"] {
+  transform: scale(0.8);
+  transform-origin: top right;
+}
+
+/* Composer host paints its own glass and outline when a context row follows; flatten it. */
+[data-slot="composer-host"],
+[data-chat-composer-main-surface] {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[data-slot="composer-host"]::before,
+[data-slot="composer-host"]::after,
+[data-chat-composer-main-surface]::after {
+  display: none;
 }
