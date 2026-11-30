@@ -325,6 +325,7 @@ import { getTriggerDisplayModelName } from "./chat/providerIconUtils";
 import { resolveScrollToEndClearance } from "./composerFooterLayout";
 import { ChatHeader } from "./chat/ChatHeader";
 import { ForkProjectRow } from "./ForkProjectRow";
+import { ForkRightSidebar } from "./ForkRightSidebar";
 import { ForkSessionPane } from "./ForkSessionPane";
 import { useSideChat } from "./chat/useSideChat";
 import { sideThreadComposer, sideThreadKindOf } from "@t3tools/client-runtime/side-thread";
@@ -4315,6 +4316,7 @@ export default function ChatView(props: ChatViewProps) {
         </ChatRightPanel>
       ) : null}
 
+      {embedded ? null : <ForkRightSidebar />}
       <RevertConfirmHost
         threadKey={routeThreadKey}
         environmentId={environmentId}
