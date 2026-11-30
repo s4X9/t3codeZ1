@@ -20,10 +20,6 @@ export function ForkTopBar() {
           aria-hidden
           className="h-4 w-auto shrink-0 [image-rendering:pixelated]"
         />
-        <span className="shrink-0 text-muted-foreground">CLI</span>
-        <span className="shrink-0 opacity-30" aria-hidden>
-          /
-        </span>
         <span className="truncate text-foreground">s4X9</span>
         <ChevronRightIcon className="size-3 shrink-0 opacity-50" aria-hidden />
         <span className="truncate">t3codeZ1</span>
