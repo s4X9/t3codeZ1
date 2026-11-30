@@ -1,6 +1,10 @@
+import { connectionStatusText } from "@t3tools/client-runtime/connection";
+import { useMessages } from "gt-react";
 import { ChevronRightIcon, CommandIcon } from "lucide-react";
 
 import { cn } from "../lib/utils";
+import { useEnvironments, usePrimaryEnvironmentId } from "../state/environments";
+import { connectionDot } from "./ForkProjectRow";
 import wolfLogo from "./logos/wolf-logo.png";
 
 /**
@@ -8,6 +12,12 @@ import wolfLogo from "./logos/wolf-logo.png";
  * session, provider, or connection state while the new layout is reviewed.
  */
 export function ForkTopBar() {
+  const m = useMessages();
+  const { environments } = useEnvironments();
+  const primaryEnvironmentId = usePrimaryEnvironmentId();
+  const connection = environments.find(
+    (environment) => environment.environmentId === primaryEnvironmentId,
+  )?.connection;
   return (
     <div
       className="pointer-events-none fixed inset-x-0 top-0 z-40 flex h-(--fork-topbar-height) items-center border-b border-foreground/15 bg-card px-3 font-mono text-2xs text-muted-foreground backdrop-blur"
@@ -41,8 +51,13 @@ export function ForkTopBar() {
 
       <div className="ml-auto mr-28 flex items-center gap-2">
         <span className="flex items-center gap-1.5">
-          <span className="size-1.5 rounded-full bg-success" aria-hidden />
-          <span className="hidden sm:inline">connected</span>
+          <span
+            className={cn("size-1.5 rounded-full", connectionDot(connection?.phase))}
+            aria-hidden
+          />
+          <span className="hidden max-w-40 truncate lowercase sm:inline">
+            {connection ? connectionStatusText(connection, m) : null}
+          </span>
         </span>
         <span
           className={cn(

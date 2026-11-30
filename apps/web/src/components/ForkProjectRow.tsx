@@ -11,7 +11,7 @@ const PLACEHOLDER_PROJECT = { name: "Project", path: "~\\Desktop\\Project" };
  */
 const DOWN_PHASES = new Set(["offline", "error"]);
 
-function connectionDot(phase: string | undefined) {
+export function connectionDot(phase: string | undefined) {
   if (phase === undefined) return "bg-muted-foreground";
   if (phase === "connected") return "bg-success";
   return DOWN_PHASES.has(phase) ? "bg-destructive" : "bg-warning";
