@@ -1,5 +1,6 @@
 import { PanelRightCloseIcon, PanelRightOpenIcon } from "lucide-react";
 import * as Schema from "effect/Schema";
+import { useGT } from "gt-react";
 import { useState, type ReactNode } from "react";
 
 import { useLocalStorage } from "../hooks/useLocalStorage";
@@ -54,6 +55,7 @@ export function ForkRightSidebar(props: { gitContent?: ReactNode }) {
     Schema.Boolean,
   );
   const [tab, setTab] = useState<ForkSidebarTab>("usage");
+  const gt = useGT();
   const [limitsNow] = useState(() => Date.now());
 
   if (collapsed) {
@@ -129,6 +131,11 @@ export function ForkRightSidebar(props: { gitContent?: ReactNode }) {
           </div>
         </section>
       ))}
+      <div className="mt-auto border-t border-foreground/10 px-3 py-1.5 opacity-60">
+        {gt("updated {time}", {
+          time: new Date(limitsNow).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        })}
+      </div>
     </aside>
   );
 }

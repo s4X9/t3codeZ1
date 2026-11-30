@@ -2863,3 +2863,13 @@ code {
   transform: scale(0.8);
   transform-origin: top right;
 }
+
+/* Fork shell: thread sidebar matches the dense mono look, without the dev glow strip. */
+.sidebar-stage-backdrop {
+  display: none;
+}
+
+[data-sidebar="sidebar"] {
+  --font-sans: var(--font-mono);
+  font-family: var(--font-mono);
+}
