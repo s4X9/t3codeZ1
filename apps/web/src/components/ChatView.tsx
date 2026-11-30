@@ -3615,7 +3615,22 @@ export default function ChatView(props: ChatViewProps) {
             }
           />
         )}
-        {embedded ? null : <ForkSessionPane title={activeThread?.title} />}
+        {embedded ? null : (
+          <ForkSessionPane
+            title={activeThread?.title}
+            status={
+              serverRuntime?.status === "failed"
+                ? "error"
+                : phase === "disconnected"
+                  ? "offline"
+                  : phase === "connecting"
+                    ? "starting"
+                    : isWorking
+                      ? "working"
+                      : "idle"
+            }
+          />
+        )}
         {embedded ? null : (
           <header
             ref={threadPanelPopoverAnchorRef}

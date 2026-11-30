@@ -1,5 +1,7 @@
 import { ChevronDownIcon } from "lucide-react";
 
+import { cn } from "../lib/utils";
+
 const PLACEHOLDER_SESSION = {
   name: "Session",
   account: "Account",
@@ -16,17 +18,30 @@ const PLACEHOLDER_CONTROLS = [
  * Visual-only session header and control strip. Values are placeholders until
  * the dropdowns are wired to the composer's real model, effort and mode state.
  */
-export function ForkSessionPane(props: { title?: string | undefined }) {
+const STATUS = {
+  idle: { label: "idle", dot: "bg-success" },
+  working: { label: "working", dot: "bg-primary" },
+  starting: { label: "starting", dot: "bg-warning" },
+  error: { label: "error", dot: "bg-destructive" },
+  offline: { label: "offline", dot: "bg-muted-foreground" },
+};
+
+export function ForkSessionPane(props: {
+  title?: string | undefined;
+  status?: keyof typeof STATUS | undefined;
+}) {
+  const status = STATUS[props.status ?? "idle"];
   return (
     <div className="shrink-0 border-b border-foreground/15 bg-card font-mono text-2xs text-muted-foreground">
       <div className="flex h-7 items-center gap-2 px-3" data-fork-session-header>
-        <span className="size-1.5 shrink-0 rounded-full bg-success" aria-hidden />
+        <span className={cn("size-1.5 shrink-0 rounded-full", status.dot)} aria-hidden />
         <span className="truncate font-semibold text-foreground">
           {props.title ?? PLACEHOLDER_SESSION.name}
         </span>
         <span className="rounded-sm border border-foreground/20 bg-muted/45 px-1.5 py-px">
           {PLACEHOLDER_SESSION.account}
         </span>
+        <span>{status.label}</span>
         <span className="ml-auto shrink-0">{PLACEHOLDER_SESSION.tasks}</span>
       </div>
       <div
