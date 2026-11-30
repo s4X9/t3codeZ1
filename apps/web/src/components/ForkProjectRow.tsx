@@ -1,12 +1,22 @@
 import { Columns2Icon, GitBranchIcon, LayoutGridIcon, Rows2Icon } from "lucide-react";
 import type { ReactNode, Ref } from "react";
 
+import { cn } from "../lib/utils";
+
 const PLACEHOLDER_PROJECT = { name: "Project", path: "~\\Desktop\\Project" };
 
 /**
  * Visual-only project row for the forked shell. Name, path, and layout
  * toggles are placeholders until they are wired to live project data.
  */
+const DOWN_PHASES = new Set(["offline", "error"]);
+
+function connectionDot(phase: string | undefined) {
+  if (phase === undefined) return "bg-muted-foreground";
+  if (phase === "connected") return "bg-success";
+  return DOWN_PHASES.has(phase) ? "bg-destructive" : "bg-warning";
+}
+
 function shortenPath(path: string): string {
   const segments = path.split(/[\\/]+/).filter(Boolean);
   return segments.length > 3 ? `…\\${segments.slice(-3).join("\\")}` : path;
@@ -18,11 +28,13 @@ export function ForkProjectRow({
   path: pathProp,
   branch,
   actions,
+  connectionPhase,
 }: {
   name?: string | undefined;
   path?: string | null | undefined;
   branch?: string | null | undefined;
   actions?: ReactNode;
+  connectionPhase?: string | undefined;
   ref?: Ref<HTMLDivElement>;
 }) {
   const name = nameProp ?? PLACEHOLDER_PROJECT.name;
@@ -33,7 +45,10 @@ export function ForkProjectRow({
       className="mt-(--fork-topbar-height) flex h-(--fork-projectrow-height) shrink-0 items-center gap-2 border-b border-foreground/15 bg-background px-3 font-mono text-2xs text-muted-foreground"
       data-fork-project-row
     >
-      <span className="size-1.5 shrink-0 rounded-full bg-fork-accent" aria-hidden />
+      <span
+        className={cn("size-1.5 shrink-0 rounded-full", connectionDot(connectionPhase))}
+        aria-hidden
+      />
       <span className="truncate font-semibold text-foreground">{name}</span>
       <span className="truncate opacity-60">{path}</span>
       {branch ? (

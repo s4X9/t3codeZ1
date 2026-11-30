@@ -3588,6 +3588,11 @@ export default function ChatView(props: ChatViewProps) {
             name={activeProject?.title}
             path={gitCwd}
             branch={activeThreadBranch}
+            connectionPhase={
+              environments.find(
+                (environment) => environment.environmentId === activeThread.environmentId,
+              )?.connection.phase
+            }
             ref={threadPanelPopoverAnchorRef}
             actions={
               <>
