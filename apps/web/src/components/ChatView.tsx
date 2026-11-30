@@ -324,7 +324,9 @@ import { ProviderSubagentBar } from "./chat/ProviderSubagentBar";
 import { getTriggerDisplayModelName } from "./chat/providerIconUtils";
 import { resolveScrollToEndClearance } from "./composerFooterLayout";
 import { ChatHeader } from "./chat/ChatHeader";
+import { OpenInPicker } from "./chat/OpenInPicker";
 import { ForkProjectRow } from "./ForkProjectRow";
+import ProjectScriptsControl from "./ProjectScriptsControl";
 import { ForkRightSidebar } from "./ForkRightSidebar";
 import { ForkSessionPane } from "./ForkSessionPane";
 import { useSideChat } from "./chat/useSideChat";
@@ -3581,7 +3583,36 @@ export default function ChatView(props: ChatViewProps) {
         onMouseUp={preventMiddleClickPasteOutsideEditable}
       >
         {embedded ? null : (
-          <ForkProjectRow name={activeProject?.title} path={gitCwd} branch={activeThreadBranch} />
+          <ForkProjectRow
+            name={activeProject?.title}
+            path={gitCwd}
+            branch={activeThreadBranch}
+            actions={
+              <>
+                {showOpenInPicker ? (
+                  <OpenInPicker
+                    keybindings={keybindings}
+                    environmentId={activeThread.environmentId}
+                    availableEditors={availableEditors}
+                    openInCwd={gitCwd}
+                    enableShortcut={false}
+                    compact
+                  />
+                ) : null}
+                {activeProject ? (
+                  <ProjectScriptsControl
+                    environmentId={activeThread.environmentId}
+                    scripts={activeProjectScripts ?? []}
+                    preferredScriptId={lastInvokedScriptByProjectId[activeProject.id] ?? null}
+                    onRunScript={runProjectScriptStable}
+                    onAddScript={saveProjectScriptStable}
+                    onUpdateScript={updateProjectScriptStable}
+                    onDeleteScript={deleteProjectScriptStable}
+                  />
+                ) : null}
+              </>
+            }
+          />
         )}
         {embedded ? null : <ForkSessionPane title={activeThread?.title} />}
         {embedded ? null : (

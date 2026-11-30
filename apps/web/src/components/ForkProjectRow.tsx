@@ -1,4 +1,5 @@
 import { Columns2Icon, GitBranchIcon, LayoutGridIcon, Rows2Icon } from "lucide-react";
+import type { ReactNode } from "react";
 
 const PLACEHOLDER_PROJECT = { name: "Project", path: "~\\Desktop\\Project" };
 
@@ -15,6 +16,7 @@ export function ForkProjectRow(props: {
   name?: string | undefined;
   path?: string | null | undefined;
   branch?: string | null | undefined;
+  actions?: ReactNode;
 }) {
   const name = props.name ?? PLACEHOLDER_PROJECT.name;
   const path = shortenPath(props.path ?? PLACEHOLDER_PROJECT.path);
@@ -33,7 +35,8 @@ export function ForkProjectRow(props: {
         </span>
       ) : null}
 
-      <div className="ml-auto flex items-center gap-0.5">
+      <div className="ml-auto flex items-center gap-1">{props.actions}</div>
+      <div className="flex items-center gap-0.5">
         <span className="rounded-sm bg-muted/60 p-1 text-foreground">
           <LayoutGridIcon className="size-3.5" aria-hidden />
         </span>
