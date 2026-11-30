@@ -1,6 +1,7 @@
-import { ChevronRightIcon, CommandIcon, PanelTopIcon } from "lucide-react";
+import { ChevronRightIcon, CommandIcon } from "lucide-react";
 
 import { cn } from "../lib/utils";
+import wolfLogo from "./logos/wolf-logo.png";
 
 /**
  * Visual-only chrome for the forked workspace shell. It deliberately owns no
@@ -13,7 +14,16 @@ export function ForkTopBar() {
       data-fork-topbar
     >
       <div className="flex min-w-0 items-center gap-2 pl-8 sm:pl-10">
-        <PanelTopIcon className="size-3.5 shrink-0 text-foreground" aria-hidden />
+        <img
+          src={wolfLogo}
+          alt=""
+          aria-hidden
+          className="h-4 w-auto shrink-0 [image-rendering:pixelated]"
+        />
+        <span className="shrink-0 text-muted-foreground">CLI</span>
+        <span className="shrink-0 opacity-30" aria-hidden>
+          /
+        </span>
         <span className="truncate text-foreground">s4X9</span>
         <ChevronRightIcon className="size-3 shrink-0 opacity-50" aria-hidden />
         <span className="truncate">t3codeZ1</span>
