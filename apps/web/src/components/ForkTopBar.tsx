@@ -29,9 +29,9 @@ export function ForkTopBar() {
         </kbd>
       </div>
 
-      <div className="ml-auto flex items-center gap-2">
+      <div className="ml-auto mr-28 flex items-center gap-2">
         <span className="flex items-center gap-1.5">
-          <span className="size-1.5 rounded-full bg-emerald-400" aria-hidden />
+          <span className="size-1.5 rounded-full bg-success" aria-hidden />
           <span className="hidden sm:inline">connected</span>
         </span>
         <span
