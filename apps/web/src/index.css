@@ -2737,3 +2737,16 @@ code {
 .messages-timeline-scroll:focus-visible {
   outline: none;
 }
+
+/* Fork shell: dense mono chat column and flat composer. Variable overrides
+   reach nested utility classes and pseudo-elements without component edits. */
+[data-chat-column] {
+  --font-sans: var(--font-mono);
+  font-family: var(--font-mono);
+}
+
+[data-chat-composer-form] {
+  --radius-xl: 0.25rem;
+  --radius-2xl: 0.25rem;
+  --radius-3xl: 0.25rem;
+}
