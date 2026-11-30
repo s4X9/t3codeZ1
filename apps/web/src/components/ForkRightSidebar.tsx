@@ -2,14 +2,19 @@ import { PanelRightCloseIcon, PanelRightOpenIcon } from "lucide-react";
 import * as Schema from "effect/Schema";
 import { useState, type ReactNode } from "react";
 
+import type { UsageProviderKind } from "@t3tools/contracts";
+
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import { cn } from "../lib/utils";
+import { UsageLimitsSection } from "./usage/UsageLimits";
+
+const NO_HIDDEN_PROVIDERS: ReadonlySet<UsageProviderKind> = new Set();
 
 const TABS = ["info", "git", "github", "ports", "usage"] as const;
 type ForkSidebarTab = (typeof TABS)[number];
 
 type Row = { label: string; value: string; percent?: number; note?: string };
-type Section = { title: string; rows: Row[] };
+type Section = { title: string; rows: Row[]; livePlans?: boolean };
 
 // Placeholder values; each tab gets wired to live data one at a time.
 const PLACEHOLDER_SECTIONS: Record<ForkSidebarTab, Section[]> = {
@@ -28,6 +33,7 @@ const PLACEHOLDER_SECTIONS: Record<ForkSidebarTab, Section[]> = {
     },
     {
       title: "PLANS",
+      livePlans: true,
       rows: [
         { label: "week", value: "0%", percent: 0, note: "--" },
         { label: "weekly", value: "0%", percent: 0, note: "--" },
@@ -54,6 +60,7 @@ export function ForkRightSidebar(props: { gitContent?: ReactNode }) {
     Schema.Boolean,
   );
   const [tab, setTab] = useState<ForkSidebarTab>("usage");
+  const [limitsNow] = useState(() => Date.now());
 
   if (collapsed) {
     return (
@@ -105,8 +112,15 @@ export function ForkRightSidebar(props: { gitContent?: ReactNode }) {
           <h3 className="mb-1.5 font-semibold tracking-wider text-foreground/70">
             {section.title}
           </h3>
+          {section.livePlans ? (
+            <UsageLimitsSection
+              selectedEnvironmentIds={null}
+              hiddenProviders={NO_HIDDEN_PROVIDERS}
+              now={limitsNow}
+            />
+          ) : null}
           <div className="flex flex-col gap-1.5">
-            {section.rows.map((row) => (
+            {(section.livePlans ? [] : section.rows).map((row) => (
               <div key={row.label}>
                 <div className="flex items-baseline justify-between gap-2">
                   <span>{row.label}</span>
