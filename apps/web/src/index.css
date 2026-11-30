@@ -2794,3 +2794,29 @@ code {
   flex: 1 1 0;
   flex-basis: 0;
 }
+
+/* Terminal composer: no card. The stack's top rule is the only separator. */
+[data-slot="composer-shell"] {
+  max-width: none;
+}
+
+[data-slot="composer-shell"]::before,
+[data-chat-composer-surface]::before,
+[data-chat-composer-surface]::after {
+  display: none;
+}
+
+[data-chat-composer-surface] {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-chat-composer-body] {
+  padding-inline-start: 1.5rem;
+}
+
+[data-chat-composer-body]::before {
+  inset-inline-start: 0.75rem;
+  top: 0.875rem;
+}
