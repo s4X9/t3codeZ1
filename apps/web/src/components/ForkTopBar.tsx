@@ -17,6 +17,8 @@ import wolfLogo from "./logos/wolf-logo.png";
  */
 const WORDMARK = ["S", "4", "X"] as const;
 
+const ACCOUNT_FALLBACK = "s4X9";
+
 const BREADCRUMB_FALLBACK = { project: "t3codeZ1", thread: "session" };
 
 export function ForkTopBar() {
@@ -28,9 +30,10 @@ export function ForkTopBar() {
   const m = useMessages();
   const { environments } = useEnvironments();
   const primaryEnvironmentId = usePrimaryEnvironmentId();
-  const connection = environments.find(
+  const primaryEnvironment = environments.find(
     (environment) => environment.environmentId === primaryEnvironmentId,
-  )?.connection;
+  );
+  const connection = primaryEnvironment?.connection;
   return (
     <div
       className="pointer-events-none fixed inset-x-0 top-0 z-40 flex h-(--fork-topbar-height) items-center border-b border-foreground/15 bg-card px-3 font-mono text-2xs text-muted-foreground backdrop-blur"
@@ -84,10 +87,11 @@ export function ForkTopBar() {
         <span
           className={cn(
             "rounded-sm border border-foreground/20 bg-muted/45 px-1.5 py-0.5 text-3xs font-semibold text-foreground",
+            "max-w-40 truncate",
             "sm:px-2 sm:text-2xs",
           )}
         >
-          s4X9
+          {primaryEnvironment?.label ?? ACCOUNT_FALLBACK}
         </span>
       </div>
     </div>
