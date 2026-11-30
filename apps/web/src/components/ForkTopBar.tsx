@@ -27,7 +27,7 @@ export function ForkTopBar() {
         <span className="truncate text-foreground">session</span>
       </div>
 
-      <div className="mx-auto hidden items-center gap-2 rounded-sm border border-border/70 bg-muted/35 px-2 py-1 text-2xs text-muted-foreground sm:flex">
+      <div className="ml-6 hidden items-center gap-2 rounded-sm border border-border/70 bg-muted/35 px-2 py-1 text-2xs text-muted-foreground sm:flex">
         <CommandIcon className="size-3" aria-hidden />
         <span>commands</span>
         <kbd className="rounded border border-border bg-background px-1 py-px text-3xs text-foreground">
