@@ -325,6 +325,7 @@ import { getTriggerDisplayModelName } from "./chat/providerIconUtils";
 import { resolveScrollToEndClearance } from "./composerFooterLayout";
 import { ChatHeader } from "./chat/ChatHeader";
 import { ForkProjectRow } from "./ForkProjectRow";
+import { ForkSessionPane } from "./ForkSessionPane";
 import { useSideChat } from "./chat/useSideChat";
 import { sideThreadComposer, sideThreadKindOf } from "@t3tools/client-runtime/side-thread";
 import { useOpenSurfaceInMainView } from "../hooks/useOpenSurfaceInMainView";
@@ -3579,6 +3580,7 @@ export default function ChatView(props: ChatViewProps) {
         onMouseUp={preventMiddleClickPasteOutsideEditable}
       >
         {embedded ? null : <ForkProjectRow />}
+        {embedded ? null : <ForkSessionPane />}
         {embedded ? null : (
           <header
             ref={threadPanelPopoverAnchorRef}
