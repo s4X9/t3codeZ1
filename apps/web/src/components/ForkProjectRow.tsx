@@ -1,0 +1,32 @@
+import { Columns2Icon, LayoutGridIcon, Rows2Icon } from "lucide-react";
+
+const PLACEHOLDER_PROJECT = { name: "Project", path: "~\\Desktop\\Project" };
+
+/**
+ * Visual-only project row for the forked shell. Name, path, and layout
+ * toggles are placeholders until they are wired to live project data.
+ */
+export function ForkProjectRow() {
+  return (
+    <div
+      className="mt-(--fork-topbar-height) flex h-(--fork-projectrow-height) shrink-0 items-center gap-2 border-b border-border/65 bg-background px-3 font-mono text-2xs text-muted-foreground"
+      data-fork-project-row
+    >
+      <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+      <span className="truncate font-semibold text-foreground">{PLACEHOLDER_PROJECT.name}</span>
+      <span className="truncate opacity-60">{PLACEHOLDER_PROJECT.path}</span>
+
+      <div className="ml-auto flex items-center gap-0.5">
+        <span className="rounded-sm bg-muted/60 p-1 text-foreground">
+          <LayoutGridIcon className="size-3.5" aria-hidden />
+        </span>
+        <span className="rounded-sm p-1">
+          <Columns2Icon className="size-3.5" aria-hidden />
+        </span>
+        <span className="rounded-sm p-1">
+          <Rows2Icon className="size-3.5" aria-hidden />
+        </span>
+      </div>
+    </div>
+  );
+}
