@@ -2788,3 +2788,9 @@ code {
   font-family: var(--font-mono);
   color: var(--muted-foreground);
 }
+
+/* New-thread state centres the composer with a spacer; let the spacer fill instead so it docks at the bottom. */
+[data-chat-composer-overlay]::before {
+  flex: 1 1 0;
+  flex-basis: 0;
+}
