@@ -1,6 +1,6 @@
 import { PanelRightCloseIcon, PanelRightOpenIcon } from "lucide-react";
 import * as Schema from "effect/Schema";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import { cn } from "../lib/utils";
@@ -47,7 +47,7 @@ const PLACEHOLDER_SECTIONS: Record<ForkSidebarTab, Section[]> = {
  * Visual-only flat dashboard sidebar. Independent of T3's own right panel so
  * it needs no store or surface changes while the layout is reviewed.
  */
-export function ForkRightSidebar() {
+export function ForkRightSidebar(props: { gitContent?: ReactNode }) {
   const [collapsed, setCollapsed] = useLocalStorage(
     "fork-right-sidebar-collapsed",
     false,
@@ -97,7 +97,10 @@ export function ForkRightSidebar() {
         </button>
       </div>
 
-      {PLACEHOLDER_SECTIONS[tab].map((section) => (
+      {tab === "git" && props.gitContent ? (
+        <section className="border-b border-border/40 px-3 py-2">{props.gitContent}</section>
+      ) : null}
+      {(tab === "git" && props.gitContent ? [] : PLACEHOLDER_SECTIONS[tab]).map((section) => (
         <section key={section.title} className="border-b border-border/40 px-3 py-2">
           <h3 className="mb-1.5 font-semibold tracking-wider text-foreground/70">
             {section.title}

@@ -327,6 +327,7 @@ import { ChatHeader } from "./chat/ChatHeader";
 import { OpenInPicker } from "./chat/OpenInPicker";
 import { ForkProjectRow } from "./ForkProjectRow";
 import ProjectScriptsControl from "./ProjectScriptsControl";
+import ThreadGitActionsControl from "./GitActionsControl";
 import { ForkRightSidebar } from "./ForkRightSidebar";
 import { ForkSessionPane } from "./ForkSessionPane";
 import { useSideChat } from "./chat/useSideChat";
@@ -4349,7 +4350,22 @@ export default function ChatView(props: ChatViewProps) {
         </ChatRightPanel>
       ) : null}
 
-      {embedded ? null : <ForkRightSidebar />}
+      {embedded ? null : (
+        <ForkRightSidebar
+          gitContent={
+            gitCwd && activeProject ? (
+              <ThreadGitActionsControl
+                gitCwd={gitCwd}
+                name={activeProject.title}
+                activeThreadRef={activeThreadRef}
+                workspaceMutationId={workspaceRevision.revision}
+                {...(draftId ? { draftId } : {})}
+                {...(isGitRepo ? { onOpenChanges: openChangesFromThreadPanelStable } : {})}
+              />
+            ) : undefined
+          }
+        />
+      )}
       <RevertConfirmHost
         threadKey={routeThreadKey}
         environmentId={environmentId}
