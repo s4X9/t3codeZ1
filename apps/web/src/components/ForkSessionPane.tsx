@@ -3,8 +3,6 @@ import { ChevronDownIcon } from "lucide-react";
 const PLACEHOLDER_SESSION = {
   name: "Session",
   account: "Account",
-  model: "model",
-  effort: "medium",
   tasks: "0 tasks",
 };
 
@@ -26,12 +24,6 @@ export function ForkSessionPane() {
         <span className="truncate font-semibold text-foreground">{PLACEHOLDER_SESSION.name}</span>
         <span className="rounded-sm border border-border/70 bg-muted/45 px-1.5 py-px">
           {PLACEHOLDER_SESSION.account}
-        </span>
-        <span className="rounded-sm border border-border/70 bg-muted/45 px-1.5 py-px">
-          {PLACEHOLDER_SESSION.model}
-        </span>
-        <span className="rounded-sm border border-border/70 bg-muted/45 px-1.5 py-px">
-          {PLACEHOLDER_SESSION.effort}
         </span>
         <span className="ml-auto shrink-0">{PLACEHOLDER_SESSION.tasks}</span>
       </div>
