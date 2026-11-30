@@ -57,7 +57,7 @@ export function ForkRightSidebar(props: { gitContent?: ReactNode }) {
 
   if (collapsed) {
     return (
-      <div className="mt-(--fork-topbar-height) shrink-0 border-l border-border/65 bg-background p-1">
+      <div className="mt-(--fork-topbar-height) shrink-0 border-l border-foreground/15 bg-card p-1">
         <button
           type="button"
           className="rounded-sm p-1 text-muted-foreground hover:text-foreground"
@@ -71,10 +71,10 @@ export function ForkRightSidebar(props: { gitContent?: ReactNode }) {
 
   return (
     <aside
-      className="mt-(--fork-topbar-height) flex w-(--fork-sidebar-width) shrink-0 flex-col overflow-y-auto border-l border-border/65 bg-background font-mono text-xs text-muted-foreground"
+      className="mt-(--fork-topbar-height) flex w-(--fork-sidebar-width) shrink-0 flex-col overflow-y-auto border-l border-foreground/15 bg-card font-mono text-xs text-muted-foreground"
       data-fork-right-sidebar
     >
-      <div className="flex h-7 shrink-0 items-center gap-3 border-b border-border/65 px-3">
+      <div className="flex h-7 shrink-0 items-center gap-3 border-b border-foreground/15 px-3">
         {TABS.map((id) => (
           <button
             key={id}
@@ -98,10 +98,10 @@ export function ForkRightSidebar(props: { gitContent?: ReactNode }) {
       </div>
 
       {tab === "git" && props.gitContent ? (
-        <section className="border-b border-border/40 px-3 py-2">{props.gitContent}</section>
+        <section className="border-b border-foreground/10 px-3 py-2">{props.gitContent}</section>
       ) : null}
       {(tab === "git" && props.gitContent ? [] : PLACEHOLDER_SECTIONS[tab]).map((section) => (
-        <section key={section.title} className="border-b border-border/40 px-3 py-2">
+        <section key={section.title} className="border-b border-foreground/10 px-3 py-2">
           <h3 className="mb-1.5 font-semibold tracking-wider text-foreground/70">
             {section.title}
           </h3>

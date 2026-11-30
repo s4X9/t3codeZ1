@@ -10,7 +10,7 @@ import wolfLogo from "./logos/wolf-logo.png";
 export function ForkTopBar() {
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 top-0 z-40 flex h-(--fork-topbar-height) items-center border-b border-border/65 bg-background/95 px-3 font-mono text-2xs text-muted-foreground backdrop-blur"
+      className="pointer-events-none fixed inset-x-0 top-0 z-40 flex h-(--fork-topbar-height) items-center border-b border-foreground/15 bg-card px-3 font-mono text-2xs text-muted-foreground backdrop-blur"
       data-fork-topbar
     >
       <div className="flex min-w-0 items-center gap-2 pl-8 sm:pl-10">
@@ -18,7 +18,7 @@ export function ForkTopBar() {
           src={wolfLogo}
           alt=""
           aria-hidden
-          className="h-4 w-auto shrink-0 [image-rendering:pixelated]"
+          className="h-5 w-auto shrink-0 rounded-sm bg-foreground/15 p-px ring-1 ring-foreground/25 brightness-125 [image-rendering:pixelated]"
         />
         <span className="truncate text-foreground">s4X9</span>
         <ChevronRightIcon className="size-3 shrink-0 opacity-50" aria-hidden />
@@ -42,7 +42,7 @@ export function ForkTopBar() {
         </span>
         <span
           className={cn(
-            "rounded-sm border border-border/70 bg-muted/45 px-1.5 py-0.5 text-3xs font-semibold text-foreground",
+            "rounded-sm border border-foreground/20 bg-muted/45 px-1.5 py-0.5 text-3xs font-semibold text-foreground",
             "sm:px-2 sm:text-2xs",
           )}
         >

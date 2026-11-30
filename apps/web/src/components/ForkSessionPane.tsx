@@ -18,19 +18,19 @@ const PLACEHOLDER_CONTROLS = [
  */
 export function ForkSessionPane(props: { title?: string | undefined }) {
   return (
-    <div className="shrink-0 border-b border-border/65 bg-background font-mono text-2xs text-muted-foreground">
+    <div className="shrink-0 border-b border-foreground/15 bg-card font-mono text-2xs text-muted-foreground">
       <div className="flex h-7 items-center gap-2 px-3" data-fork-session-header>
         <span className="size-1.5 shrink-0 rounded-full bg-success" aria-hidden />
         <span className="truncate font-semibold text-foreground">
           {props.title ?? PLACEHOLDER_SESSION.name}
         </span>
-        <span className="rounded-sm border border-border/70 bg-muted/45 px-1.5 py-px">
+        <span className="rounded-sm border border-foreground/20 bg-muted/45 px-1.5 py-px">
           {PLACEHOLDER_SESSION.account}
         </span>
         <span className="ml-auto shrink-0">{PLACEHOLDER_SESSION.tasks}</span>
       </div>
       <div
-        className="flex h-6 items-center gap-4 border-t border-border/40 px-3"
+        className="flex h-6 items-center gap-4 border-t border-foreground/10 bg-background px-3"
         data-fork-control-strip
       >
         {PLACEHOLDER_CONTROLS.map((control) => (
