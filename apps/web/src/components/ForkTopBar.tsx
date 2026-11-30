@@ -18,7 +18,7 @@ export function ForkTopBar() {
           src={wolfLogo}
           alt=""
           aria-hidden
-          className="h-5 w-auto shrink-0 rounded-sm bg-foreground/15 p-px ring-1 ring-foreground/25 brightness-125 [image-rendering:pixelated]"
+          className="h-6 w-auto shrink-0 brightness-125 [image-rendering:pixelated]"
         />
         <span className="truncate text-foreground">s4X9</span>
         <ChevronRightIcon className="size-3 shrink-0 opacity-50" aria-hidden />

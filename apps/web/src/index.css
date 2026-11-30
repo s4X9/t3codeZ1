@@ -2750,3 +2750,41 @@ code {
   --radius-2xl: 0.25rem;
   --radius-3xl: 0.25rem;
 }
+
+/* Fork shell: terminal-style composer, full width and flush with the bottom edge. */
+[data-chat-composer-overlay] .chat-composer-lane {
+  padding-inline: 0;
+}
+
+[data-chat-composer-stack="true"],
+[data-chat-composer-form] {
+  max-width: none;
+}
+
+[data-chat-composer-stack="true"] {
+  border-top: 1px solid color-mix(in srgb, var(--foreground) 15%, transparent);
+  background: var(--background);
+}
+
+[data-inline-resting-controls="true"] {
+  box-shadow: none;
+}
+
+[data-inline-resting-controls="true"]::before,
+[data-inline-resting-controls="true"]::after {
+  display: none;
+}
+
+[data-chat-composer-body] {
+  position: relative;
+  padding-inline-start: 1.25rem;
+}
+
+[data-chat-composer-body]::before {
+  content: ">";
+  position: absolute;
+  inset-inline-start: 0.5rem;
+  top: 0.5rem;
+  font-family: var(--font-mono);
+  color: var(--muted-foreground);
+}
