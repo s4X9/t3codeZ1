@@ -71,7 +71,7 @@ export function ForkRightSidebar() {
 
   return (
     <aside
-      className="mt-(--fork-topbar-height) flex w-(--fork-sidebar-width) shrink-0 flex-col overflow-y-auto border-l border-border/65 bg-background font-mono text-2xs text-muted-foreground"
+      className="mt-(--fork-topbar-height) flex w-(--fork-sidebar-width) shrink-0 flex-col overflow-y-auto border-l border-border/65 bg-background font-mono text-xs text-muted-foreground"
       data-fork-right-sidebar
     >
       <div className="flex h-7 shrink-0 items-center gap-3 border-b border-border/65 px-3">
