@@ -37,8 +37,8 @@ const PLACEHOLDER_SECTIONS: Record<ForkSidebarTab, Section[]> = {
     {
       title: "PROJECT",
       rows: [
-        { label: "session", value: "$0.00", note: "tokens" },
-        { label: "total", value: "$0.00", note: "turns" },
+        { label: "session", value: "--", note: "tokens" },
+        { label: "total", value: "--", note: "turns" },
       ],
     },
   ],
