@@ -2857,3 +2857,9 @@ code {
 [data-chat-composer-main-surface]::after {
   display: none;
 }
+
+/* The details card usually renders inline (absolute aside), not as the popover. */
+[data-thread-details-panel="inline"] {
+  transform: scale(0.8);
+  transform-origin: top right;
+}
