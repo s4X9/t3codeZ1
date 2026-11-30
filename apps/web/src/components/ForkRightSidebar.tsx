@@ -5,12 +5,13 @@ import { useState, type ReactNode } from "react";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import { cn } from "../lib/utils";
 import { ForkPlanLimits } from "./ForkPlanLimits";
+import { ForkSpend } from "./ForkSpend";
 
 const TABS = ["info", "git", "github", "ports", "usage"] as const;
 type ForkSidebarTab = (typeof TABS)[number];
 
 type Row = { label: string; value: string; percent?: number; note?: string };
-type Section = { title: string; rows: Row[]; livePlans?: boolean };
+type Section = { title: string; rows: Row[]; livePlans?: boolean; liveSpend?: boolean };
 
 // Placeholder values; each tab gets wired to live data one at a time.
 const PLACEHOLDER_SECTIONS: Record<ForkSidebarTab, Section[]> = {
@@ -21,11 +22,8 @@ const PLACEHOLDER_SECTIONS: Record<ForkSidebarTab, Section[]> = {
   usage: [
     {
       title: "SPEND",
-      rows: [
-        { label: "all", value: "$0.00" },
-        { label: "project", value: "$0.00" },
-        { label: "now", value: "$0.00" },
-      ],
+      liveSpend: true,
+      rows: [],
     },
     {
       title: "PLANS",
@@ -108,9 +106,10 @@ export function ForkRightSidebar(props: { gitContent?: ReactNode }) {
           <h3 className="mb-1.5 font-semibold tracking-wider text-foreground/70">
             {section.title}
           </h3>
+          {section.liveSpend ? <ForkSpend /> : null}
           {section.livePlans ? <ForkPlanLimits now={limitsNow} /> : null}
           <div className="flex flex-col gap-1.5">
-            {(section.livePlans ? [] : section.rows).map((row) => (
+            {(section.livePlans || section.liveSpend ? [] : section.rows).map((row) => (
               <div key={row.label}>
                 <div className="flex items-baseline justify-between gap-2">
                   <span>{row.label}</span>
