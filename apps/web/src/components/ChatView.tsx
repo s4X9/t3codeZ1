@@ -3580,7 +3580,9 @@ export default function ChatView(props: ChatViewProps) {
         inert={rightPanelMaximized}
         onMouseUp={preventMiddleClickPasteOutsideEditable}
       >
-        {embedded ? null : <ForkProjectRow />}
+        {embedded ? null : (
+          <ForkProjectRow name={activeProject?.title} path={gitCwd} branch={activeThreadBranch} />
+        )}
         {embedded ? null : <ForkSessionPane />}
         {embedded ? null : (
           <header
