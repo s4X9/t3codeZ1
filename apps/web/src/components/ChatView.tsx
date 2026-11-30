@@ -432,9 +432,6 @@ import {
   makeThreadErrorSetter,
 } from "./ChatView.logic";
 
-// Fork shell: the plan limit and reset time already show in the sidebar usage tab.
-const SHOW_LIMIT_RECOVERY_BANNER = false;
-
 const EMPTY_PROVIDERS: ServerProvider[] = [];
 const ACTIVE_RUN_STATUSES: ReadonlySet<string> = new Set([
   "preparing",
@@ -2837,8 +2834,7 @@ export default function ChatView(props: ChatViewProps) {
             ),
           ]
         : [];
-    const limitRecoveryItems =
-      SHOW_LIMIT_RECOVERY_BANNER && limitRecoveryBanner !== null ? [limitRecoveryBanner] : [];
+    const limitRecoveryItems = limitRecoveryBanner === null ? [] : [limitRecoveryBanner];
     const extensionStatusBanner = extensionStatusBannerItem(
       deriveProviderExtensionStatuses(serverProjection),
     );
