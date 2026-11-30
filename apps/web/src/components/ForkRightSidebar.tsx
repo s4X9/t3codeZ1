@@ -78,7 +78,7 @@ export function ForkRightSidebar(props: { gitContent?: ReactNode }) {
 
   return (
     <aside
-      className="mt-(--fork-topbar-height) flex w-(--fork-sidebar-width) shrink-0 flex-col overflow-y-auto border-l border-foreground/15 bg-card font-mono text-xs text-muted-foreground"
+      className="mt-(--fork-topbar-height) flex w-(--fork-sidebar-width) shrink-0 flex-col overflow-x-hidden overflow-y-auto border-l border-foreground/15 bg-card font-mono text-xs text-muted-foreground"
       data-fork-right-sidebar
     >
       <div className="flex h-7 shrink-0 items-center gap-3 border-b border-foreground/15 px-3">

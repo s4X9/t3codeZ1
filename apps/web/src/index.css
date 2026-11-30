@@ -123,7 +123,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --workspace-topbar-height: 52px;
   --fork-topbar-height: 38px;
   --fork-projectrow-height: 30px;
-  --fork-sidebar-width: 260px;
+  --fork-sidebar-width: 340px;
   --fork-chat-header-height: 32px;
   --workspace-controls-top: 0px;
   --workspace-controls-left: calc(env(safe-area-inset-left) + 0.75rem);
